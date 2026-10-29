@@ -26,6 +26,7 @@ class UserResource extends JsonResource
                     'updatedAt' => $this->updated_at,
                 ]),
             ],
+            'includes' => ProductResource::collection($this->whenLoaded('products')),
             'links' => [
                 'self' => route('authors.show', ['author' => $this->id]),
             ],

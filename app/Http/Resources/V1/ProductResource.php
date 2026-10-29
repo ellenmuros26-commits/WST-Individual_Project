@@ -33,6 +33,7 @@ class ProductResource extends JsonResource
                     ],
                 ],
             ],
+            'includes' => new UserResource($this->whenLoaded('author')),
             'links' => [
                 'self' => route('products.show', ['product' => $this->id]),
             ],
