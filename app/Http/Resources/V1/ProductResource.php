@@ -14,7 +14,10 @@ class ProductResource extends JsonResource
             'id' => $this->id,
             'attributes' => [
                 'product' => $this->product,
-                'description' => $this->description,
+                'description' => $this->when(
+                    ! $request->routeIs(['products.index', 'users.products.index']),
+                    $this->description
+                ),
                 'status' => $this->status,
                 'createdAt' => $this->created_at,
                 'updatedAt' => $this->updated_at,
@@ -24,6 +27,9 @@ class ProductResource extends JsonResource
                     'data' => [
                         'type' => 'user',
                         'id' => $this->user_id,
+                    ],
+                    'links' => [
+                        'self' => route('authors.show', ['author' => $this->user_id]),
                     ],
                 ],
             ],
