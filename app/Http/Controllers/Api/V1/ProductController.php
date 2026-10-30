@@ -34,4 +34,11 @@ class ProductController extends APIController
             Product::create($request->mappedAttributes())
         );
     }
+
+    public function destroy(Product $product)
+    {
+        $product->delete();
+
+        return $this->ok('Product successfully deleted');
+    }
 }
