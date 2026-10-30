@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api\V1;
 
 use App\Http\Filters\V1\ProductFilter;
+use App\Http\Requests\Api\V1\StoreProductRequest;
 use App\Http\Resources\V1\ProductResource;
 use App\Models\Product;
 
@@ -25,5 +26,12 @@ class ProductController extends APIController
         }
 
         return new ProductResource($product);
+    }
+
+    public function store(StoreProductRequest $request)
+    {
+        return new ProductResource(
+            Product::create($request->mappedAttributes())
+        );
     }
 }
