@@ -27,4 +27,8 @@ Route::middleware('auth:api')->group(function () {
     Route::apiResource('products', ProductController::class)->only(['index', 'show', 'store', 'destroy']);
 
     Route::put('products/{product}', [ProductController::class, 'replace']);
+
+    Route::patch('products/{product}', [ProductController::class, 'update']);
+
+
 });
