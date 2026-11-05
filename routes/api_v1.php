@@ -18,17 +18,21 @@ Route::middleware('auth:api')->group(function () {
         Route::post('refresh', [AuthController::class, 'refresh']);
     });
 
-    Route::apiResource('products', ProductController::class)->only(['index', 'show', 'store']);
-
-    Route::apiResource('authors', AuthorsController::class)->only(['index', 'show']);
-
-    Route::apiResource('users.products', UserProductsController::class)->only(['index']);
-
     Route::apiResource('products', ProductController::class)->only(['index', 'show', 'store', 'destroy']);
 
     Route::put('products/{product}', [ProductController::class, 'replace']);
 
     Route::patch('products/{product}', [ProductController::class, 'update']);
 
+    Route::apiResource('authors', AuthorsController::class)->only(['index', 'show']);
 
+    Route::apiResource('users.products', UserProductsController::class)
+        ->only(['index', 'store', 'destroy'])
+        ->scoped();
+
+    Route::put('users/{user}/products/{product}', [UserProductsController::class, 'replace'])
+        ->scopeBindings();
+
+    Route::patch('users/{user}/products/{product}', [UserProductsController::class, 'update'])
+        ->scopeBindings();
 });
