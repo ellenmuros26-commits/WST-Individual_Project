@@ -32,23 +32,35 @@ class ProductController extends APIController
 
     public function store(StoreProductRequest $request)
     {
-        return new ProductResource(
-            Product::create($request->mappedAttributes())
-        );
+        if ($this->isAble('store', Product::class)) {
+            return new ProductResource(
+                Product::create($request->mappedAttributes())
+            );
+        }
+
+        return $this->notAuthorized('You are not authorized to create that resource.');
     }
 
     public function destroy(Product $product)
     {
-        $product->delete();
+        if ($this->isAble('delete', $product)) {
+            $product->delete();
 
-        return $this->ok('Product successfully deleted');
+            return $this->ok('Product successfully deleted');
+        }
+
+        return $this->notAuthorized('You are not authorized to delete that resource.');
     }
 
     public function replace(ReplaceProductRequest $request, Product $product)
     {
-        $product->update($request->mappedAttributes());
+        if ($this->isAble('replace', $product)) {
+            $product->update($request->mappedAttributes());
 
-        return new ProductResource($product);
+            return new ProductResource($product);
+        }
+
+        return $this->notAuthorized('You are not authorized to replace that resource.');
     }
 
     public function update(UpdateProductRequest $request, Product $product)
