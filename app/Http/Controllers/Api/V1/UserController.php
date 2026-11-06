@@ -10,12 +10,15 @@ use App\Http\Resources\V1\UserResource;
 use App\Models\User;
 
 /**
+ * @group Users
+ *
  * User management for managers: list, create, show, replace, update and delete users.
  */
 class UserController extends APIController
 {
     /**
-     * GET /api/v1/users
+     * List users
+     *
      * Lists every user (not only authors), with the filters and sorting from the URL.
      */
     public function index(AuthorFilter $filters)
@@ -26,7 +29,8 @@ class UserController extends APIController
     }
 
     /**
-     * POST /api/v1/users
+     * Create a user
+     *
      * Creates a user (needs the user:create ability).
      */
     public function store(StoreUserRequest $request)
@@ -39,7 +43,8 @@ class UserController extends APIController
     }
 
     /**
-     * GET /api/v1/users/{user}
+     * Show a user
+     *
      * Shows one user. ?include=products also loads the user's products.
      */
     public function show(User $user)
@@ -52,7 +57,8 @@ class UserController extends APIController
     }
 
     /**
-     * PATCH /api/v1/users/{user}
+     * Update a user
+     *
      * Updates only the fields that were sent (needs user:update).
      */
     public function update(UpdateUserRequest $request, User $user)
@@ -67,7 +73,8 @@ class UserController extends APIController
     }
 
     /**
-     * PUT /api/v1/users/{user}
+     * Replace a user
+     *
      * Replaces the whole user: every field is required (needs user:replace).
      */
     public function replace(ReplaceUserRequest $request, User $user)
@@ -82,7 +89,8 @@ class UserController extends APIController
     }
 
     /**
-     * DELETE /api/v1/users/{user}
+     * Delete a user
+     *
      * Deletes the user (needs user:delete).
      */
     public function destroy(User $user)
