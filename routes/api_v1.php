@@ -3,8 +3,9 @@
 use App\Http\Controllers\Api\V1\AuthController;
 use App\Http\Controllers\Api\V1\AuthorsController;
 use App\Http\Controllers\Api\V1\ProductController;
-use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Api\V1\UserController;
 use App\Http\Controllers\Api\V1\UserProductsController;
+use Illuminate\Support\Facades\Route;
 
 Route::prefix('auth')->group(function () {
     Route::post('register', [AuthController::class, 'register']);
@@ -25,6 +26,13 @@ Route::middleware('auth:api')->group(function () {
     Route::patch('products/{product}', [ProductController::class, 'update']);
 
     Route::apiResource('authors', AuthorsController::class)->only(['index', 'show']);
+
+    // User management (managers only, enforced by UserPolicy)
+    Route::apiResource('users', UserController::class)->except(['update']);
+
+    Route::put('users/{user}', [UserController::class, 'replace']);
+
+    Route::patch('users/{user}', [UserController::class, 'update']);
 
     Route::apiResource('users.products', UserProductsController::class)
         ->only(['index', 'store', 'destroy'])
