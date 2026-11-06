@@ -16,7 +16,7 @@ class StoreProductRequest extends BaseProductRequest
     }
 
     /**
-     * Get the validation rules that apply to the request.
+     * Validation rules for creating a product (deny by default).
      *
      * @return array<string, ValidationRule|array<mixed>|string>
      */
@@ -26,19 +26,22 @@ class StoreProductRequest extends BaseProductRequest
             ? 'data.relationships.user.data.id'
             : 'user';
 
+        $user = $this->user();
+        $userRule = 'required|integer|exists:users,id';
+
         $rules = [
             'data' => 'required|array',
             'data.attributes' => 'required|array',
             'data.attributes.product' => 'required|string',
             'data.attributes.description' => 'required|string',
             'data.attributes.status' => 'required|string|in:A,C,H,X',
-            $userIdAttr => 'required|integer|exists:users,id',
+            // Default: the author must be the logged-in user
+            $userIdAttr => $userRule . '|size:' . $user->id,
         ];
 
-        $user = $this->user();
-
-        if ($user->tokenCan(Abilities::CreateOwnProduct)) {
-            $rules[$userIdAttr] .= '|size:' . $user->id;
+        // Only the broad ability lifts the restriction (managers)
+        if ($user->tokenCan(Abilities::CreateProduct)) {
+            $rules[$userIdAttr] = $userRule;
         }
 
         return $rules;
